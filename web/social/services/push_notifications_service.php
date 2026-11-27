@@ -199,13 +199,13 @@ function mobile_push($push_data)
 	if($tokens_android)
 	{
 		$url = 'https://android.googleapis.com/gcm/send';
-		// $serverApiKey = "__REMOVED_GCM_SERVER_KEY__";
-		// $serverApiKey = "__REMOVED_GCM_SERVER_KEY__";
-		// $serverApiKey = "__REMOVED_GCM_SERVER_KEY__";
-		// $serverApiKey = "__REMOVED_GCM_SERVER_KEY__";
-		// $serverApiKey = "__REMOVED_GCM_SERVER_KEY__";
-		// $serverApiKey = "__REMOVED_GCM_SERVER_KEY__";
-		$serverApiKey = "__REMOVED_GCM_SERVER_KEY__";
+		// $serverApiKey = "GCM_SERVER_KEY (from the environment)";
+		// $serverApiKey = "GCM_SERVER_KEY (from the environment)";
+		// $serverApiKey = "GCM_SERVER_KEY (from the environment)";
+		// $serverApiKey = "GCM_SERVER_KEY (from the environment)";
+		// $serverApiKey = "GCM_SERVER_KEY (from the environment)";
+		// $serverApiKey = "GCM_SERVER_KEY (from the environment)";
+		$serverApiKey = getenv('GCM_SERVER_KEY');
 		
 		// $reg = $row_item['tokenid'];
 		$data = array(

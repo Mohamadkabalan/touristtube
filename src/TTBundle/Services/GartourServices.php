@@ -16,7 +16,7 @@ class GartourServices {
     private $STATIC_URL = '';
     private $DYNAMIC_URL = '';
     private $LICENCE_KEY = '';
-    private $TEST_LICENCE_KEY = '__REMOVED_GARTOUR_LICENCE_KEY__';
+    private $TEST_LICENCE_KEY = ''; // set from GARTOUR_LICENCE_KEY in the constructor
     private $PROD_LICENCE_KEY = '';
     private $HTTP_TEST_STATIC_URL = 'http://212.31.251.151/B2CWS_phase2/TSStaticData.asmx';
     private $HTTP_TEST_DYNAMIC_URL = 'http://212.31.251.151/B2CWS_phase2/TravelStudioB2BWebService.asmx';
@@ -28,6 +28,7 @@ class GartourServices {
     private $ADDITIONAL_HEADERS = array("Content-Type" => "text/xml;charset=UTF-8", "SOAPAction" => "OTA", "Connection" => "Keep-Alive", 'Accept' => 'text/xml', 'Cache-Control' => 'no-cache', 'Pragma' => 'no-cache');
     
     public function __construct(Utils $utils){
+        $this->TEST_LICENCE_KEY = (string) getenv('GARTOUR_LICENCE_KEY');
         $this->STATIC_URL = ($this->TEST_MODE) ? $this->HTTP_TEST_STATIC_URL : $this->HTTP_PROD_STATIC_URL;
         $this->DYNAMIC_URL = ($this->TEST_MODE) ? $this->HTTP_TEST_DYNAMIC_URL : $this->HTTP_PROD_DYNAMIC_URL;
         $this->LICENCE_KEY = ($this->TEST_MODE) ? $this->TEST_LICENCE_KEY : $this->PROD_LICENCE_KEY;
@@ -50,13 +51,13 @@ EOL;
         $this->ADDITIONAL_HEADERS['Content-Length'] = strlen($staticDataRequest);
         $this->ADDITIONAL_HEADERS['Accept-Encoding'] = 'gzip,deflate';
         //$user_pass = '***REMOVED***';
-        $user_pass = '***REMOVED***';
+        $user_pass = getenv('GARTOUR_PASSWORD');
         $base64 = base64_encode($user_pass);
         $this->ADDITIONAL_HEADERS['Authorization'] = 'Basic ' . $base64;
         $credentials = array(
             'auth_method' => 'basic',
             'username' => '8rst4b5z2',
-            'password' => '***REMOVED***'
+            'password' => getenv('GARTOUR_PASSWORD')
             //'password' => '***REMOVED***'
         );
         $getStaticDataResponse = $this->utils->send_data('https://test.americantours.com/ati-services/ATIPkgInterface', $staticDataRequest, \HTTP_Request2::METHOD_POST, $credentials, $this->ADDITIONAL_HEADERS);

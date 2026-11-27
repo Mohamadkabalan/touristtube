@@ -217,19 +217,19 @@ parameters:
     PAGE_TYPE_ATTRACTIONS_SKIP_THE_LINE: 7
     PAGE_TYPE_DEALS: 8
     PAGE_TYPE_LIVE: 9
-    hash_salt: "__REMOVED_CONFIG_HASH_SALT__"
+    # hash_salt is defined in parameters.yml (not committed); see parameters.yml.dist
     MAP_STATIC_KEY:
-        - "__REMOVED_GOOGLE_API_KEY__"
+        - "%google_api_key%"
     MAP_STATIC_URL_SIG_KEY:
-        - "__REMOVED_MAPS_URL_SIGNING_SECRET__"
+        - "%maps_url_signing_secret%"
     MAP_STATIC_KEY1:
-        - "__REMOVED_GOOGLE_API_KEY__"
+        - "%google_api_key%"
     MAP_STATIC_KEY_LOCAL:
-        - "__REMOVED_GOOGLE_API_KEY__"
+        - "%google_api_key%"
     MAP_KEY:
-        - "__REMOVED_GOOGLE_API_KEY__"
+        - "%google_api_key%"
     MAP_KEY1:
-        - "__REMOVED_GOOGLE_API_KEY__"
+        - "%google_api_key%"
     SALES_PERSON: 14 #sales person user profile ID
     COMPANY: 15 #Company user profile ID
     AGENCY: 16 #Agency user profile ID

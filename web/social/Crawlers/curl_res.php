@@ -18,7 +18,7 @@ while($row = mysqli_fetch_array($result1))
   $d_locality 	= 	$row['locality'];
 
 
-	$url="https://maps.googleapis.com/maps/api/geocode/json?address=$d_locality&language=en&country=kr&key=__REMOVED_GOOGLE_API_KEY__";
+	$url="https://maps.googleapis.com/maps/api/geocode/json?address=$d_locality&language=en&country=kr&key=" . getenv('GOOGLE_API_KEY') . "";
 	 $timeout = 3;
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $url);

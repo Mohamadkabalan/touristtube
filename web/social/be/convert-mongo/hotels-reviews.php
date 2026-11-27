@@ -2,7 +2,7 @@
 ini_set("display_errors", 1);
 ini_set("error_reporting", E_ALL);
 $database_name = "touristtube";
-mysql_connect('localhost','tourist','***REMOVED***');
+mysql_connect('localhost','tourist',getenv('DB_PASSWORD'));
 mysql_select_db($database_name);
 
 //MongoDB settings

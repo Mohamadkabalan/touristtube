@@ -1,6 +1,6 @@
 <?php
 $database_name = "touristtube";
-mysql_connect('localhost','tourist','***REMOVED***');
+mysql_connect('localhost','tourist',getenv('DB_PASSWORD'));
 mysql_select_db($database_name);
 
 //MongoDB settings

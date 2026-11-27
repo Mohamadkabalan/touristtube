@@ -22,7 +22,7 @@ class SecurityController extends DefaultController
     /**
      * key to generate the password
      */
-    private $secretKey = "__REMOVED_PHP_SECRETKEY__";
+    // The token secret is read from the SECURITY_SECRET_KEY environment variable.
 
     public function loginAction(Request $request, $seotitle, $seodescription, $seokeywords)
     {
@@ -119,7 +119,7 @@ class SecurityController extends DefaultController
         }
 
         $data  = time()."_".$userId;
-        $token = hash('sha512', $this->secretKey.$data);
+        $token = hash('sha512', getenv('SECURITY_SECRET_KEY').$data);
 
 
         $params = array(
@@ -171,7 +171,7 @@ class SecurityController extends DefaultController
             }
 
             $data  = time()."_".$userId;
-            $token = hash('sha512', $this->secretKey.$data);
+            $token = hash('sha512', getenv('SECURITY_SECRET_KEY').$data);
 
 
             $params = array(

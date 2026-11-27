@@ -24,7 +24,7 @@ $hosts = array(
         'host' => 'smtp.socketlabs.com',
         'port' => '25',
         'username' => 'server12090',
-        'password' => '***REMOVED***',
+        'password' => getenv('SMTP_PASSWORD'),
         'is_smtp' => 'true',
         'security_type' => ''
     )

@@ -190,7 +190,7 @@ function apiOauth2($opt = array()){
     return true;
 }
 
-$private_key = "__REMOVED_HEART_PRIVATE_KEY__";
+$private_key = getenv('HEART_PRIVATE_KEY');
 $pt_expiry_days = 7;
 $s_expiry_days = 7;
 

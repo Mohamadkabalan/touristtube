@@ -9,7 +9,7 @@ $params1 = array('hosts' => array('localehost:9200'));
 $client  = new Elasticsearch\Client($params1);
 $index   = "tt1"; // index name
 //$conn = mysqli_connect('192.168.2.110','root','***REMOVED***','touristtube');
-$conn    = mysqli_connect('172.16.124.204', '***REMOVED***', '***REMOVED***', 'touristtube');
+$conn    = mysqli_connect('172.16.124.204', getenv('DB_USERNAME'), getenv('DB_PASSWORD'), 'touristtube');
 $conn->set_charset("utf8");
 
 

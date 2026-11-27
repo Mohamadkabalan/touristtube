@@ -9,9 +9,9 @@ $client = new Elasticsearch\Client($params1);
 $index = "tt"; // index name
 $type= "poi"; // type name to be used for elastic
 
-$conn = mysqli_connect('192.168.2.5','root','***REMOVED***','touristtube');
+$conn = mysqli_connect('192.168.2.5','root',getenv('DB_PASSWORD'),'touristtube');
 //$conn	= mysqli_connect('localhost','root','***REMOVED***','tt');
-//$conn = mysqli_connect('172.16.124.204','***REMOVED***','***REMOVED***','touristtube');
+//$conn = mysqli_connect('172.16.124.204','DB_USERNAME (from the environment)','***REMOVED***','touristtube');
 $conn->set_charset("utf8");
 
 $conditionalStatement = '';

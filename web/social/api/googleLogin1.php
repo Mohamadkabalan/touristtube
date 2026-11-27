@@ -5,7 +5,7 @@ require_once("heart.php");
 //header('Content-type: application/json');
 ########## Google Settings.Client ID, Client Secret from https://console.developers.google.com #############
 $client_id = '298211353457-j3f9djilrsbbjdvspb840barkqthcg7u.apps.googleusercontent.com'; 
-$client_secret = '__REMOVED_GOOGLE_CLIENT_SECRET__';
+$client_secret = getenv('GOOGLE_CLIENT_SECRET');
 $redirect_uri = 'http://tt.com/social/api/googleLogin1.php';
 
 $client = new Google_Client();

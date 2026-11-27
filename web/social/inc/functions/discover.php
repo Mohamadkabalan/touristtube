@@ -1979,7 +1979,7 @@ function mapImageURL($lat,$lon,$type,$zoom=12,$size='200x200',$info_array){
         $pin = $serveruri.'/media/images/pin_empty.png';
     }
     $pin .= '|'.$lat.','.$lon;//marker position    
-    $url = "http://maps.googleapis.com/maps/api/staticmap?key=__REMOVED_GOOGLE_API_KEY__&center=$lat,$lon&markers=icon:$pin&zoom=$zoom&size=$size&sensor=false";
+    $url = "http://maps.googleapis.com/maps/api/staticmap?key=" . getenv('GOOGLE_API_KEY') . "&center=$lat,$lon&markers=icon:$pin&zoom=$zoom&size=$size&sensor=false";
     $ch = curl_init($url);
     curl_setopt($ch, CURLOPT_HEADER, 0);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);

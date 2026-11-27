@@ -5,7 +5,7 @@ ini_set('display_errors',1);
 $database_name = "touristtube";
 
 
-mysql_connect('172.16.124.204','***REMOVED***','***REMOVED***');
+mysql_connect('172.16.124.204',getenv('DB_USERNAME'),getenv('DB_PASSWORD'));
 //mysql_connect('MYSQL','touristtube','***REMOVED***');
 mysql_select_db($database_name);
     

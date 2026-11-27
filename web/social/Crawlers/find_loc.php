@@ -115,7 +115,7 @@ while($row = mysqli_fetch_array($result1))
 
 }
 print "</table>";
-//&key=__REMOVED_GOOGLE_API_KEY__
+//&key=GOOGLE_API_KEY (from the environment)
 ?>
 
  <script> 
@@ -146,7 +146,7 @@ latitude1=document.getElementById("latitude").value;
 longitude1=document.getElementById("longitude").value;
 
 var url="https://maps.googleapis.com/maps/api/geocode/json?latlng="+
-        latitude1+","+longitude1+"&key=__REMOVED_GOOGLE_API_KEY__";
+        latitude1+","+longitude1+"&key=<?= htmlspecialchars((string) getenv('GOOGLE_API_KEY'), ENT_QUOTES) ?>";
     var xhr = createCORSRequest('POST', url);
            if (!xhr) {
              alert('CORS not supported');

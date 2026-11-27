@@ -691,7 +691,7 @@ class UsersController extends TTRestController
         }
 
         $userDetails = $this->get('UserServices')->userLoginFacebook($user_profile['id']);
-        $secretKey = "__REMOVED_PHP_SECRETKEY__";
+        $secretKey = getenv('SECURITY_SECRET_KEY');
         if ($userDetails) {
             $Result['status'] = 'success';
             $Result['username'] = $user_profile['first_name'] . ' ' . $user_profile['last_name'];

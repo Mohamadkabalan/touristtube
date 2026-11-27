@@ -157,7 +157,7 @@ function addRowHandlers(tableId) {
     lat = table.rows[this.i].cells[5].innerHTML;    
     lng = table.rows[this.i].cells[7].innerHTML;
     var url="https://maps.googleapis.com/maps/api/geocode/json?latlng="+
-        lat+","+lng+"&key=__REMOVED_GOOGLE_API_KEY__";
+        lat+","+lng+"&key=<?= htmlspecialchars((string) getenv('GOOGLE_API_KEY'), ENT_QUOTES) ?>";
     var xhr = createCORSRequest('POST', url);
            if (!xhr) {
              alert('CORS not supported');

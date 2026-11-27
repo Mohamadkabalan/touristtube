@@ -7,7 +7,7 @@ $submit_post_get = array_merge($request->query->all(),$request->request->all());
 $client_type = isset($submit_post_get['client_type']) ? $submit_post_get['client_type'] : CLIENT_ANDROID;
 $access_token = $submit_post_get['access_token'];
 
-//$access_token = '__REMOVED_FACEBOOK_ACCESS_TOKEN__';
+//$access_token = 'FACEBOOK_ACCESS_TOKEN (from the environment)';
 
 $config_use = array(
     'app_id' => $CONFIG['facebook_app_id'],

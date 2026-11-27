@@ -18,12 +18,12 @@ final class Payfort
 	/**
 	 * @var string SHA Request passphrase
 	 */
-	public $SHARequestPhrase = '__REMOVED_PAYFORT_SHA_REQUEST_PHRASE__';
+	public $SHARequestPhrase = ''; // set from PAYFORT_SHA_REQUEST_PHRASE in the constructor
 
 	/**
 	 * @var string SHA Response passphrase
 	 */
-	public $SHAResponsePhrase = '__REMOVED_PAYFORT_SHA_RESPONSE_PHRASE__';
+	public $SHAResponsePhrase = ''; // set from PAYFORT_SHA_RESPONSE_PHRASE in the constructor
 
 	/**
 	 * @var string SHA Type (Hash Algorith)
@@ -32,7 +32,7 @@ final class Payfort
 	private $SHAType = 'sha256';
 
 	private $arrCredential = array(
-		'access_code' => '__REMOVED_PAYFORT_ACCESS_CODE__',
+		'access_code' => '', // set from PAYFORT_ACCESS_CODE in the constructor
 		'merchant_identifier' => 'qvnFNPMX',
 		'language' => 'en',
 	);
@@ -44,6 +44,9 @@ final class Payfort
 	public $projectUrlPath = '';
 
 	function __construct(){
+		$this->SHARequestPhrase = (string) getenv('PAYFORT_SHA_REQUEST_PHRASE');
+		$this->SHAResponsePhrase = (string) getenv('PAYFORT_SHA_RESPONSE_PHRASE');
+		$this->arrCredential['access_code'] = (string) getenv('PAYFORT_ACCESS_CODE');
 
 	}
 

@@ -35,17 +35,17 @@ class PayfortIntegration
     /**
      * @var string your access code
      */
-    public $accessCode = '__REMOVED_PAYFORT_ACCESS_CODE__';
+    public $accessCode = ''; // set from PAYFORT_ACCESS_CODE in the constructor
 
     /**
      * @var string SHA Request passphrase
      */
-    public $SHARequestPhrase = '__REMOVED_PAYFORT_SHA_REQUEST_PHRASE__';
+    public $SHARequestPhrase = ''; // set from PAYFORT_SHA_REQUEST_PHRASE in the constructor
 
     /**
      * @var string SHA Response passphrase
      */
-    public $SHAResponsePhrase = '__REMOVED_PAYFORT_SHA_RESPONSE_PHRASE__';
+    public $SHAResponsePhrase = ''; // set from PAYFORT_SHA_RESPONSE_PHRASE in the constructor
 
     /**
      * @var string SHA Type (Hash Algorith)
@@ -100,6 +100,9 @@ class PayfortIntegration
 
     public function __construct(Payment $payment)
     {
+        $this->accessCode = (string) getenv('PAYFORT_ACCESS_CODE');
+        $this->SHARequestPhrase = (string) getenv('PAYFORT_SHA_REQUEST_PHRASE');
+        $this->SHAResponsePhrase = (string) getenv('PAYFORT_SHA_RESPONSE_PHRASE');
 
 //     $this->production_server = ($this->container->hasParameter('ENVIRONMENT') && $this->container->getParameter('ENVIRONMENT') == 'production');
 //
@@ -109,9 +112,8 @@ class PayfortIntegration
 //            $this->ONLINE    = true;
 //            $this->sandboxMode = false;
 //            $this->merchantIdentifier = 'PnuSSuFh';
-//            $this->accessCode = '__REMOVED_PAYFORT_ACCESS_CODE__';
-//            $this->SHARequestPhrase = '__REMOVED_PAYFORT_SHA_REQUEST_PHRASE__';
-//            $this->SHAResponsePhrase = '__REMOVED_PAYFORT_SHA_RESPONSE_PHRASE__';
+//            $this->accessCode = 'PAYFORT_ACCESS_CODE (from the environment)';
+//            (production SHA phrases come from the environment, see the constructor)
 //
 //       }
 

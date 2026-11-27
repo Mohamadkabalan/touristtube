@@ -8,11 +8,11 @@ parameters:
                 http_test_static_url: http://cd.api.dev.city-discovery.com/api/cd/init/
                 http_test_transfer_url: https://api.city-discovery.com/api.transfer.1.1.4/test/api.transfer.php
                 http_test_username: 4866TOURI
-                http_test_password: __REMOVED_CITYDISCOVERY_PASSWORD__
+                http_test_password: "%citydiscovery_password%"
                 http_prod_static_url: https://www.city-discovery.com/api/cd/init/1.4/beta/
                 http_prod_transfer_url: https://api.city-discovery.com/api.transfer.1.1.4/api.transfer.php
                 http_prod_username: 4866TOURI
-                http_prod_password: __REMOVED_CITYDISCOVERY_PASSWORD__
+                http_prod_password: "%citydiscovery_password%"
                 test_mode: false
 
             ati:

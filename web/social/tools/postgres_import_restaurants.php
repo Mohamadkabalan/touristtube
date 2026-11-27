@@ -21,7 +21,7 @@ if($ret && pg_num_rows($ret)!=0 ){
         $ret_arr[] = $row;
     }
 }
-$conn   = mysql_connect( "localhost" , "root", "***REMOVED***" ); 
+$conn   = mysql_connect( "localhost" , "root", getenv('DB_PASSWORD') ); 
 mysql_select_db( 'geonames' );
 mysql_query("SET NAMES 'UTF8'");
 foreach($ret_arr as $item){

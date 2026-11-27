@@ -11,7 +11,7 @@
     
     $config_use = array(
         'appId' => '1049176588449442',
-        'secret' => '__REMOVED_FACEBOOK_APP_SECRET__',
+        'secret' => getenv('FACEBOOK_APP_SECRET'),
     );
     $facebook = new Facebook($config_use);
     $user_id = $facebook->getUser();

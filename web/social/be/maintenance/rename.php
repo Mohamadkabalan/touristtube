@@ -9,7 +9,7 @@ $database_name = "touristtube";
 $absolutePath = '/home/nginx1/www/';
 
 //mysql_connect('localhost', 'root', '***REMOVED***');
-mysql_connect( "192.168.2.5" , "root" , "***REMOVED***" );
+mysql_connect( "192.168.2.5" , "root" , getenv('DB_PASSWORD') );
 mysql_select_db($database_name);
 
 function seems_utf8($str) {

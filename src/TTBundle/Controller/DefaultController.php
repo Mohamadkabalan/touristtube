@@ -105,7 +105,7 @@ class DefaultController extends Controller
         //moz api---------------------------------------------------
         // Get your access id and secret key here: https://moz.com/products/api/keys
         //        $accessID = "mozscape-9663c516dd";
-        //        $secretKey = "__REMOVED_PHP_SECRETKEY__";
+        //        $secretKey = "SECURITY_SECRET_KEY (from the environment)";
         //        // Set your expires times for several minutes into the future.
         //        // An expires time excessively far in the future will not be honored by the Mozscape API.
         //        $expires = time() + 300;

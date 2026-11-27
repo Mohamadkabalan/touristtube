@@ -4,7 +4,7 @@
     userGlobalID({{userId|raw}});
     var city_id = '{{cid|raw}}';
 </script>
-<script type="text/javascript" src="//maps.googleapis.com/maps/api/js?v=3.exp&key=__REMOVED_GOOGLE_API_KEY__&amp;sensor=false&amp;libraries=places"></script>
+<script type="text/javascript" src="//maps.googleapis.com/maps/api/js?v=3.exp&key={{ constant('GOOGLE_API_KEY') }}&amp;sensor=false&amp;libraries=places"></script>
 <div class="upload-overlay-loading-fix"><div></div></div>
 <div id="sharepopup"></div>
 <div id="right_container" data-real="{{usmd|raw}}">

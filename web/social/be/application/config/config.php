@@ -227,7 +227,7 @@ $config['cache_path'] = '';
 | MUST set an encryption key.  See the user guide for info.
 |
 */
-$config['encryption_key'] = '__REMOVED_CI_ENCRYPTION_KEY__';
+$config['encryption_key'] = getenv('CI_ENCRYPTION_KEY');
 
 /*
 |--------------------------------------------------------------------------

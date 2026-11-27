@@ -194,7 +194,7 @@ latitude1=document.getElementById("latitude").value;
 longitude1=document.getElementById("longitude").value; 
 
 var url="https://maps.googleapis.com/maps/api/geocode/json?latlng="+
-        latitude1+","+longitude1+"&key=__REMOVED_GOOGLE_API_KEY__";
+        latitude1+","+longitude1+"&key=<?= htmlspecialchars((string) getenv('GOOGLE_API_KEY'), ENT_QUOTES) ?>";
     var xhr = createCORSRequest('POST', url);
            if (!xhr) {
              alert('CORS not supported');

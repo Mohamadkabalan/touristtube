@@ -1,10 +1,10 @@
 <?php
 
 // Put your device token here (without spaces):
-$deviceToken = '__REMOVED_APNS_DEVICE_TOKEN__';//'__REMOVED_APNS_DEVICE_TOKEN__';
+$deviceToken = getenv('APNS_TEST_DEVICE_TOKEN');//'APNS_TEST_DEVICE_TOKEN (from the environment)';
 
 // Put your private key's passphrase here:
-$passphrase = '__REMOVED_APNS_PASSPHRASE__';
+$passphrase = getenv('APNS_PASSPHRASE');
 
 // Put your alert message here:
 $message = 'My first push notification!';

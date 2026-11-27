@@ -2,7 +2,7 @@
 	$CONFIG [ 'db' ] [ 'host' ] = "localhost";//"192.168.2.7";
 	$CONFIG [ 'db' ] [ 'name' ] = "touristtube";
 	$CONFIG [ 'db' ] [ 'user' ] = "tourist";
-	$CONFIG [ 'db' ] [ 'pwd' ]  = "***REMOVED***";
+	$CONFIG [ 'db' ] [ 'pwd' ]  = getenv('DB_PASSWORD');
 
 	$myConn = db_connect($CONFIG [ 'db' ] [ 'host' ], $CONFIG [ 'db' ] [ 'user' ], $CONFIG [ 'db' ] [ 'pwd' ]) or die("Unable to connect to server"); 
 	db_select_db($myConn,$CONFIG [ 'db' ] [ 'name' ]) or die("Unable to select database");

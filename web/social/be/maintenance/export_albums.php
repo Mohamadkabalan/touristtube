@@ -9,7 +9,7 @@ $main_path1 = '/uploads/classified/noalbum/';
 //$main_path = '/home/para-tube/www/';
 //$main_path1 = '/var/log/albums/tubers/';
 
-mysql_connect('localhost','tourist','***REMOVED***');
+mysql_connect('localhost','tourist',getenv('DB_PASSWORD'));
 //mysql_connect('localhost','root','***REMOVED***');
 mysql_select_db($database_name);
 

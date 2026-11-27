@@ -396,8 +396,8 @@ class UsersController extends DefaultController
                     $this->get('UserServices')->updateUserSocialCredential( $user_id, 'twitter', 1 );
                     return $this->redirect($this->generateUrl( '_account_sharing', array() ) );
                 }
-                define('CONSUMER_KEY', '__REMOVED_TWITTER_CONSUMER_KEY__');
-                define('CONSUMER_SECRET', '__REMOVED_TWITTER_CONSUMER_SECRET__');
+                define('CONSUMER_KEY', getenv('TWITTER_CONSUMER_KEY'));
+                define('CONSUMER_SECRET', getenv('TWITTER_CONSUMER_SECRET'));
                 define('OAUTH_CALLBACK', 'https://www.touristtube.com/account/callback-twitter');
 
                 $connection = new TwitterOAuth(CONSUMER_KEY, CONSUMER_SECRET);
@@ -471,8 +471,8 @@ class UsersController extends DefaultController
                 $facebook = new \Facebook\Facebook([
                     'appId' => '1045138925510219',
                     'app_id' => '1045138925510219',
-                    'secret' => '__REMOVED_FACEBOOK_APP_SECRET__',
-                    'app_secret' => '__REMOVED_FACEBOOK_APP_SECRET__'
+                    'secret' => getenv('FACEBOOK_APP_SECRET'),
+                    'app_secret' => getenv('FACEBOOK_APP_SECRET')
                 ]);
 
                 $helper = $facebook->getRedirectLoginHelper();

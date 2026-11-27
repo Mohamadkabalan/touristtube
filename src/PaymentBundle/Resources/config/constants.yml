@@ -8,7 +8,7 @@ parameters:
           refundTransactionUrl: https://www.paytabs.com/apiv2/refund_process
           merchant_email: cazzi@paravision.org
           merchant_id: 10027396
-          secret_key: __REMOVED_PAYFORT_SHA_PHRASE__
+          secret_key: "%paytabs_secret_key%"
           callback_url: http://www.%domain%/payment-paytabs-callback
           corpo_callback_url: http://corporate.%domain%/payment-paytabs-callback
      areeba:
@@ -21,7 +21,7 @@ parameters:
           merchant_logo: https://www.touristtube.com/media/images/Logo.png
           merchant_id: TEST222202410001
           apiUsername: merchant.TEST222202410001
-          apiPassword: __REMOVED_PAYMENT_API_PASSWORD__
+          apiPassword: "%areeba_api_password%"
           paymentAttempts: 3
      commands:
           bypassCommand: BYPASSED

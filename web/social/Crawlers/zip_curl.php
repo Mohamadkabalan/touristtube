@@ -24,7 +24,7 @@ while($row = mysqli_fetch_array($result1))
   $d_long	= 	$row['longitude'];
   
 //for($i=0;$i<10;$i++): 
-	$url="https://maps.googleapis.com/maps/api/geocode/json?latlng=$d_long,$d_lat&key=__REMOVED_GOOGLE_API_KEY__";
+	$url="https://maps.googleapis.com/maps/api/geocode/json?latlng=$d_long,$d_lat&key=" . getenv('GOOGLE_API_KEY') . "";
     $timeout = 3;
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $url);

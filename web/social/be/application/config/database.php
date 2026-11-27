@@ -49,8 +49,8 @@ $active_group = 'default';
 $active_record = TRUE;
 
 $db['default']['hostname'] = 'mdbdev01';
-$db['default']['username'] = '***REMOVED***';
-$db['default']['password'] = '***REMOVED***';
+$db['default']['username'] = getenv('DB_USERNAME');
+$db['default']['password'] = getenv('DB_PASSWORD');
 $db['default']['database'] = 'touristtube';
 $db['default']['dbdriver'] = 'mysql';
 $db['default']['dbprefix'] = '';

@@ -14,7 +14,7 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 
 class SecurityController extends DefaultController
 {
-    private $secretKey = "__REMOVED_PHP_SECRETKEY__";
+    // The token secret is read from the SECURITY_SECRET_KEY environment variable.
     private $CLIENT_TYPE = 0;
     public function loginAction(Request $request, $seotitle, $seodescription, $seokeywords)
     {
@@ -106,7 +106,7 @@ class SecurityController extends DefaultController
         }
 
         $data  = time()."_".$userId;
-        $token = hash('sha512', $this->secretKey.$data);
+        $token = hash('sha512', getenv('SECURITY_SECRET_KEY').$data);
 
         $params = array(
             'userId' => $userId,
@@ -173,7 +173,7 @@ class SecurityController extends DefaultController
                 }
 
                 $data  = time()."_".$userId;
-                $token = hash('sha512', $this->secretKey.$data);
+                $token = hash('sha512', getenv('SECURITY_SECRET_KEY').$data);
 
                 $params = array(
                     'userId' => $userId,

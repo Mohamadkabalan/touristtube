@@ -10,7 +10,7 @@ $client = new Elasticsearch\Client($params1);
 $index = "tt"; // index name
 $type= "hotel"; // type name to be used for elastic
 
-$conn = mysqli_connect('localhost','root','***REMOVED***','touristtube');
+$conn = mysqli_connect('localhost','root',getenv('DB_PASSWORD'),'touristtube');
 //$conn = mysqli_connect('192.168.2.5','root','***REMOVED***','touristtube');
 //$conn	= mysqli_connect('localhost','root','***REMOVED***','tt');
 $conn->set_charset("utf8");

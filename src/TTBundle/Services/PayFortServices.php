@@ -401,9 +401,9 @@ class PayFortServices {
      */
     public function generateSignature($params, $type) {
 	if ($this->TEST_MODE)
-	    $phrase = ($type === "RQ") ? "__REMOVED_PAYFORT_SHA_REQUEST_PHRASE__" : "__REMOVED_PAYFORT_SHA_RESPONSE_PHRASE__";
+	    $phrase = ($type === "RQ") ? getenv('PAYFORT_SHA_REQUEST_PHRASE') : getenv('PAYFORT_SHA_RESPONSE_PHRASE');
 	else
-	    $phrase = ($type === "RQ") ? "__REMOVED_PAYFORT_SHA_REQUEST_PHRASE__" : "__REMOVED_PAYFORT_SHA_RESPONSE_PHRASE__";
+	    $phrase = ($type === "RQ") ? getenv('PAYFORT_SHA_REQUEST_PHRASE') : getenv('PAYFORT_SHA_RESPONSE_PHRASE');
 
 	if ($params) {
 	    if (!is_array($params))
@@ -461,7 +461,7 @@ class PayFortServices {
 	 */
 	$params = array();
 	$params['merchant_reference'] = $merchantReference;
-	$params['access_code'] = $this->TEST_MODE ? "__REMOVED_PAYFORT_ACCESS_CODE__" : "__REMOVED_PAYFORT_ACCESS_CODE__";
+	$params['access_code'] = $this->TEST_MODE ? getenv('PAYFORT_ACCESS_CODE') : getenv('PAYFORT_ACCESS_CODE');
 	$params['merchant_identifier'] = $this->TEST_MODE ? "qvnFNPMX" : "PnuSSuFh";
 
 	return $params;

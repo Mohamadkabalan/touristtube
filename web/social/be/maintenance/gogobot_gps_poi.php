@@ -6,7 +6,7 @@ $database_name = "touristtube";
 
 
 //mysql_connect( "192.168.2.5" , "root" , "***REMOVED***" );
-mysql_connect('localhost','root','***REMOVED***');
+mysql_connect('localhost','root',getenv('DB_PASSWORD'));
 mysql_select_db($database_name);
 $str='';
 /*$sql="SELECT * FROM `global_restaurants` WHERE `email` LIKE '%[%'";

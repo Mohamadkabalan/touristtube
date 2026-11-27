@@ -5998,8 +5998,8 @@ function socialMediaAutoSharing($MediaInfo) {
                 $facebook = new fb1(array(
                     'appId' => '1045138925510219',
                     'app_id' => '1045138925510219',
-                    'secret' => '__REMOVED_FACEBOOK_APP_SECRET__',
-                    'app_secret' => '__REMOVED_FACEBOOK_APP_SECRET__'
+                    'secret' => getenv('FACEBOOK_APP_SECRET'),
+                    'app_secret' => getenv('FACEBOOK_APP_SECRET')
                 ));
                 $facebook->setDefaultAccessToken($UserInfo['oauth_token']);
                 //$fbUser = $facebook->getUser($UserInfo['oauth_token']);

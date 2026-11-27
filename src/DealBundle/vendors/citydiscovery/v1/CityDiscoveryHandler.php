@@ -569,7 +569,7 @@ class CityDiscoveryHandler
 <?xml version="1.0" encoding="UTF-8"?>
 <CityDiscovery ProcessType="ActivityDisplay">
    <POS>
-      <Source AgentSine="4866TOURI" AgentDutyCode="__REMOVED_CITYDISCOVERY_PASSWORD__" />
+      <Source AgentSine="4866TOURI" AgentDutyCode="{$this->HTTP_PASSWORD}" />
    </POS>
    <ActivityCity>$cityCode</ActivityCity>
    <ActivityCountry>$countryCode</ActivityCountry>
@@ -640,7 +640,7 @@ EOL;
 <?xml version="1.0" encoding="UTF-8"?>
 <CityDiscovery ProcessType="CountryListing">
    <POS>
-      <Source AgentSine="4866TOURI" AgentDutyCode="__REMOVED_CITYDISCOVERY_PASSWORD__" />
+      <Source AgentSine="4866TOURI" AgentDutyCode="{$this->HTTP_PASSWORD}" />
    </POS>
 </CityDiscovery>
 EOL;
@@ -1715,7 +1715,7 @@ EOL;
 <?xml version="1.0" encoding="UTF-8"?>
 <CityDiscovery ProcessType="ActivityDisplay">
    <POS>
-      <Source AgentSine="4866TOURI" AgentDutyCode="__REMOVED_CITYDISCOVERY_PASSWORD__" />
+      <Source AgentSine="4866TOURI" AgentDutyCode="{$this->HTTP_PASSWORD}" />
    </POS>
    <ActivityCity>$cityCode</ActivityCity>
    <ActivityCountry>$countryCode</ActivityCountry>
@@ -1752,7 +1752,7 @@ EOL;
 <?xml version="1.0" encoding="UTF-8"?>
 <CityDiscovery ProcessType="ActivityDisplay">
    <POS>
-      <Source AgentSine="4866TOURI" AgentDutyCode="__REMOVED_CITYDISCOVERY_PASSWORD__" />
+      <Source AgentSine="4866TOURI" AgentDutyCode="{$this->HTTP_PASSWORD}" />
    </POS>
    <ActivityCity>$cityCode</ActivityCity>
    <ActivityCountry>$countryCode</ActivityCountry>
@@ -2009,13 +2009,13 @@ EOL;
     {
 
         $username = "4866TOURI";
-        $password = "__REMOVED_CITYDISCOVERY_PASSWORD__";
+        $password = getenv('CITYDISCOVERY_PASSWORD');
 
         $xmlRequest            = <<<EOL
 <?xml version="1.0" encoding="UTF-8"?>
 <CityDiscovery  ProcessType="ActivityDetails">
    <POS>
-       <Source AgentSine="4866TOURI" AgentDutyCode="__REMOVED_CITYDISCOVERY_PASSWORD__" />
+       <Source AgentSine="4866TOURI" AgentDutyCode="{$this->HTTP_PASSWORD}" />
    </POS>
    <Tour ActivityID="$activityId">
        <ActivityCurrency>USD</ActivityCurrency>
@@ -2195,7 +2195,7 @@ EOL;
 <?xml version="1.0" encoding="UTF-8"?>
 <CityDiscovery  ProcessType="ActivityDetails">
    <POS>
-       <Source AgentSine="4866TOURI" AgentDutyCode="__REMOVED_CITYDISCOVERY_PASSWORD__" />
+       <Source AgentSine="4866TOURI" AgentDutyCode="{$this->HTTP_PASSWORD}" />
    </POS>
    <Tour ActivityID="$activityId">
        <ActivityCurrency>USD</ActivityCurrency>

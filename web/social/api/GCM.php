@@ -2,7 +2,7 @@
 
 
 $url = 'https://android.googleapis.com/gcm/send';
-$serverApiKey = "__REMOVED_GCM_SERVER_KEY__";
+$serverApiKey = getenv('GCM_SERVER_KEY');
 $reg = "APA91bHTq_kB5pbUF9ZSbtD3jgGHSWgK7s6JbKCcZ6KpehmmggUzCZV94U_AoydQHxnHlE9P4gI783ImQG2oxa3aNulfnPcHsDwJvjUnbQnq4bRYye2gJVtjyQHn4XnK7rMRrirFEpSGZyGshfVkrSxQhF47nvKdSQ";
 //$reg = "APA91bF6qBYd1uvP1WKUVDnPZ-cAJjcdHb0lFk56nxHz1Lf8mKftKaXb8S5j52awCPswUYxCC3SOQ0FleMEKIec03qJK0mJY_jbNxfQTA-UAYiHXzANNhTM8hbvGNRVQ8x0Bn03MayOK7P3MrRQXc53kU59cG0ZkvQ";
  //$reg = "APA91bFpX4dtNdbAxlnRiU-NALjZIKjKxOKu5ptNcD6HwADsD_763P_7T_UyUHlilSqHejJyY690CDtbFHWNB0vJqhXlk4p9KI1_PnmR-2pidFK9732wqBYsREppVW9J2cfEIVJifYYbLV2VoO6j58V2rATB6D0dBw";

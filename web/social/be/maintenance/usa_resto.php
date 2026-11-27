@@ -5,7 +5,7 @@ $database_name = "touristtube";
 
 
 //mysql_connect( "192.168.2.5" , "root" , "***REMOVED***" );
-mysql_connect('localhost','root','***REMOVED***');
+mysql_connect('localhost','root',getenv('DB_PASSWORD'));
 mysql_select_db($database_name);
 
 $notfound0 =0;

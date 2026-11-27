@@ -4,7 +4,7 @@ ini_set('display_errors',0);
 $database_name = "touristtube";
 
 
-mysql_connect( "192.168.2.5" , "root" , "***REMOVED***" );
+mysql_connect( "192.168.2.5" , "root" , getenv('DB_PASSWORD') );
 //mysql_connect('localhost','root','***REMOVED***');
 mysql_select_db($database_name);
 

@@ -538,7 +538,7 @@
 	{% javascripts 'assets/photos_videos/jwplayer/jwplayer.js' 'assets/photos_videos/js/video-page-behavior.js' 'assets/vendor/jquery/plugins/dateRangePicker/js/moment.min.js' 'assets/vendor/jquery/plugins/dateRangePicker/js/jquery.daterangepicker.js' 'assets/flights/js/flight-booking.js' 'assets/deals/js/deals1.js' 'assets/common/js/indexNew.js' filter='uglifyjs2' output='generated/tt_old_index_min.js' %}
 	<script type="text/javascript" src="{{ asset_url }}"></script>
     {% endjavascripts %}
-    <script type="text/javascript">jwplayer.key ="__REMOVED_JWPLAYER_KEY__";</script>
+    <script type="text/javascript">jwplayer.key ="{{ jwplayer_key }}";</script>
 {% endif %}
 
 {% block pagenewjs %}{% endblock %}

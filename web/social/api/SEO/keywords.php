@@ -1,7 +1,7 @@
 <?php
 $sql_host = "localhost";
 $sql_user = "tourist";
-$sql_pass = "***REMOVED***";
+$sql_pass = getenv('DB_PASSWORD');
 $sql_dbna = "touristtube";
 
 $conn = mysqli_connect($sql_host,$sql_user,$sql_pass);

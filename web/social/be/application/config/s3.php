@@ -5,6 +5,6 @@
 | -------------------------------------------------------------------
 */
 
-$config["accessKey"] = "__REMOVED_AWS_ACCESS_KEY_ID__";
-$config["secretKey"] = "__REMOVED_AWS_SECRET_ACCESS_KEY__";
+$config["accessKey"] = getenv('AWS_ACCESS_KEY_ID');
+$config["secretKey"] = getenv('AWS_SECRET_ACCESS_KEY');
 $config["useSSL"] = FALSE;

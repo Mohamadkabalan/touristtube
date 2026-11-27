@@ -4,7 +4,7 @@
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 	<title>{{ mapName }}</title>
 	<script type="text/javascript" src="/assets/vendor/jquery/dist/jquery-1.9.1.min.js"></script>
-	<script type="text/javascript" src="//maps.googleapis.com/maps/api/js?v3&key=__REMOVED_GOOGLE_API_KEY__&sensor=false"></script>
+	<script type="text/javascript" src="//maps.googleapis.com/maps/api/js?v3&key={{ google_api_key }}&sensor=false"></script>
 	{% if showInfobox %}
 	    <script type="text/javascript" src="{{ asset("/assets/common/js/infobox_packed.js")|raw }}"></script>
 	{% endif %}

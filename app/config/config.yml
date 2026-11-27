@@ -59,6 +59,9 @@ twig:
     debug:            "%kernel.debug%"
     strict_variables: "%kernel.debug%"
     cache:  false
+    globals:
+        jwplayer_key: "%jwplayer_key%"
+        google_api_key: "%google_api_key%"
 
 # Assetic Configuration
 assetic:

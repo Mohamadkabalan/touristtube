@@ -42,10 +42,10 @@ The recommended way to install TwitterOAuth is through [Composer](http://getcomp
 	 * output_format - Optional - Values: text|json|array|object - Default: object
 	 */
     $config = array(
-        'consumer_key' => '__REMOVED_TWITTER_EXAMPLE_TOKEN__',
-        'consumer_secret' => '__REMOVED_TWITTER_EXAMPLE_TOKEN__',
-        'oauth_token' => '__REMOVED_TWITTER_EXAMPLE_TOKEN__',
-        'oauth_token_secret' => '__REMOVED_TWITTER_EXAMPLE_TOKEN__',
+        'consumer_key' => 'YOUR_TOKEN',
+        'consumer_secret' => 'YOUR_TOKEN',
+        'oauth_token' => 'YOUR_TOKEN',
+        'oauth_token_secret' => 'YOUR_TOKEN',
         'output_format' => 'object'
     );
 

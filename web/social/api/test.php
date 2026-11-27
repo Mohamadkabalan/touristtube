@@ -57,7 +57,7 @@ $dbConfig = array(
     'host' => 'localhost',
     'name' => 'touristtube',
     'user' => 'root',
-    'pwd' => '***REMOVED***'
+    'pwd' => getenv('DB_PASSWORD')
 );
 
 $connection = 'mysql:host='.$dbConfig[ 'host' ].';dbname='.$dbConfig[ 'name' ];
@@ -197,10 +197,10 @@ function checkAppleResponse($apns)
     }
 }
 set_time_limit(0);
-//$deviceToken = "__REMOVED_APNS_DEVICE_TOKEN__";
-$deviceToken = "__REMOVED_APNS_DEVICE_TOKEN__";
-//$deviceToken = "__REMOVED_APNS_DEVICE_TOKEN__";
-//$deviceToken = "__REMOVED_PHP_DEVICETOKEN__";
+//$deviceToken = "APNS_TEST_DEVICE_TOKEN (from the environment)";
+$deviceToken = getenv('APNS_TEST_DEVICE_TOKEN');
+//$deviceToken = "APNS_TEST_DEVICE_TOKEN (from the environment)";
+//$deviceToken = "APNS_TEST_DEVICE_TOKEN (from the environment)";
                     $apnsCert = '/home/tt/www/web/social/services/TT-push-devCertificates.pem';
         //            $apnsCert = '/home/dessange/public_html/app/wp-content/themes/twentythirteen/pushCert.pem'; //localhost
                     $apnsHost = 'gateway.sandbox.push.apple.com';

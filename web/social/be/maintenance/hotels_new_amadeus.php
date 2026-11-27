@@ -4,7 +4,7 @@ ini_set('display_errors',1);
 $database_name = "touristtube";
 
 
-mysql_connect('172.16.124.204','***REMOVED***','***REMOVED***');
+mysql_connect('172.16.124.204',getenv('DB_USERNAME'),getenv('DB_PASSWORD'));
 mysql_select_db($database_name);
 mysql_query("SET NAMES utf8");
 
@@ -118,7 +118,7 @@ $ct3=0;
 //        $lat = $r['latitude'];
 //        $log = $r['longitude'];
 //
-//        $url="https://maps.googleapis.com/maps/api/geocode/json?latlng=$lat,$log&sensor=true&key=__REMOVED_GOOGLE_API_KEY__";
+//        $url="https://maps.googleapis.com/maps/api/geocode/json?latlng=$lat,$log&sensor=true&key=GOOGLE_API_KEY (from the environment)";
 //        $geocode_stats = file_get_contents($url);
 //        $result='no city found';
 //        $result1='no city found';
@@ -282,7 +282,7 @@ $ct3=0;
 //        $lat = $r['latitude'];
 //        $log = $r['longitude'];
 //
-//        $url="https://maps.googleapis.com/maps/api/geocode/json?latlng=$lat,$log&sensor=true&key=__REMOVED_GOOGLE_API_KEY__";
+//        $url="https://maps.googleapis.com/maps/api/geocode/json?latlng=$lat,$log&sensor=true&key=GOOGLE_API_KEY (from the environment)";
 //        $geocode_stats = file_get_contents($url);
 //        $result='no city found';
 //        $result1='no city found';

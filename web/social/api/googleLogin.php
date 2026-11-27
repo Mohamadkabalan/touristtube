@@ -8,10 +8,10 @@ $submit_post_get = array_merge($request->query->all(),$request->request->all());
 $client_type = isset($submit_post_get['client_type']) ? $submit_post_get['client_type'] : CLIENT_ANDROID;
 $access_token = $submit_post_get['access_token'];
 
-$access_token = '{"access_token":"__REMOVED_GOOGLE_ACCESS_TOKEN__","token_type":"Bearer","expires_in":3598,"id_token":"__REMOVED_GOOGLE_ID_TOKEN__","created":1445086932}';
+$access_token = '{"access_token":"' . getenv('GOOGLE_ACCESS_TOKEN') . '","token_type":"Bearer","expires_in":3598,"id_token":"' . getenv('GOOGLE_ID_TOKEN') . '","created":1445086932}';
 //$access_token = "";
 $client_id = "298211353457-j3f9djilrsbbjdvspb840barkqthcg7u.apps.googleusercontent.com";
-$client_secret = "__REMOVED_GOOGLE_CLIENT_SECRET__";
+$client_secret = getenv('GOOGLE_CLIENT_SECRET');
 
 //$redirect_uri = "http://tt.com/social/api/googleLogin.php";
 

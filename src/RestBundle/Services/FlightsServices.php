@@ -60,7 +60,7 @@ class FlightsServices
         $sabreVariables['party_id_to'] = $this->container->getParameter('flights')['vendors']['sabre']['PARTY_ID_TO'];
         $sabreVariables['Timestamp'] = date("Y-m-d\TH:i:s\Z", strtotime("now"));
         $sabreVariables['TimeToLive'] = date("Y-m-d\TH:i:s\Z", strtotime("now +15 minutes"));
-        $sabreVariables['salt'] = "__REMOVED_SABRE_API_KEY__";
+        $sabreVariables['salt'] = getenv('SABRE_API_KEY');
         $sabreVariables['Service'] = "EnhancedAirBookRQ";
         $sabreVariables['Action'] = "EnhancedAirBookRQ";
         $from_mobile = 0;

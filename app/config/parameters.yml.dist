@@ -1,0 +1,42 @@
+# Copy to app/config/parameters.yml (git-ignored) and fill in. Never commit real values.
+# On Symfony 3.2+ a value can also come from the environment, e.g. database_password: '%env(DB_PASSWORD)%'.
+parameters:
+    ENVIRONMENT: dev
+    domain: ~
+    subdomain_suffix: ''
+    database_host: 127.0.0.1
+    database_port: 3306
+    database_name: ~
+    database_user: ~
+    database_password: ~
+    mailer_transport: smtp
+    mailer_host: ~
+    mailer_user: ~
+    mailer_password: ~
+    secret: ~
+    hash_salt: ~
+    elastic_host: ~
+    elastic_port: ~
+    elastic_index: ~
+    CONFIG_SERVER_ROOT: ~
+    CONFIG_SERVER_NAME: ~
+    CONFIG_COOKIE_PATH: /
+    CONFIG_VIDEO_UPLOADPATH: ~
+    CONFIG_VIDEO_VIDEOCONVERTER: ~
+    CONFIG_VIDEO_VIDEOCONVERTERFOLDER: ~
+    USER_AVATAR_ABSOLUTE_PATH: ~
+    USER_AVATAR_RELATIVE_PATH: ~
+    facebook_app_id: ~
+    facebook_app_secret: ~
+    facebook_client_secret: ~
+    facebook_default_graph_version: ~
+    MACHINE_NAME: ~
+    # The elastic: hosts/indexes structure is environment-specific; copy it from the server's parameters.yml.
+
+    # Referenced from constants.yml, constants_deals.yml and PaymentBundle constants.yml
+    google_api_key: ~
+    maps_url_signing_secret: ~
+    jwplayer_key: ~
+    citydiscovery_password: ~
+    paytabs_secret_key: ~
+    areeba_api_password: ~

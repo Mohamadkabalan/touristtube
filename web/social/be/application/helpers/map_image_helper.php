@@ -4,7 +4,7 @@
     if($latitude == '' || $longitude == '')
         return;
     $marker = "color:yellow%7Clabel:$marker%7C$latitude,$longitude";
-    $url = "http://maps.googleapis.com/maps/api/staticmap?key=__REMOVED_GOOGLE_API_KEY__&center=$latitude,$longitude&markers=$marker&zoom=14&size=300x300&sensor=false";
+    $url = "http://maps.googleapis.com/maps/api/staticmap?key=" . getenv('GOOGLE_API_KEY') . "&center=$latitude,$longitude&markers=$marker&zoom=14&size=300x300&sensor=false";
     $serverApiKey = "";
     $ch = curl_init($url);
     curl_setopt($ch, CURLOPT_HEADER, 0);

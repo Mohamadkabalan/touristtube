@@ -12,7 +12,7 @@ class GooglePlacesInfoService {
 
     protected $googleRadarUrl = 'https://maps.googleapis.com/maps/api/place/radarsearch/json';
     protected $googleDetailsUrl = 'https://maps.googleapis.com/maps/api/place/details/json';
-    protected $key = '__REMOVED_GOOGLE_API_KEY__';
+    protected $key = ''; // set from GOOGLE_API_KEY in the constructor
     protected $location;
     protected $keyword;
     protected $radius;
@@ -24,6 +24,7 @@ class GooglePlacesInfoService {
     private $date;
 
     public function __construct(EntityManager $em, Utils $utils) {
+        $this->key = (string) getenv('GOOGLE_API_KEY');
         $this->em = $em;
         $this->utils = $utils;
         $this->date = new \DateTime();

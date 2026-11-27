@@ -29,10 +29,10 @@ function bagPushToMobile($user_id, $bag_id, $bag_name, $newmessage){
             $tokenid = $row_item['tokenid'];
 
             // Put your device token here (without spaces):
-            $deviceToken = $tokenid;//'__REMOVED_APNS_DEVICE_TOKEN__';
+            $deviceToken = $tokenid;//'APNS_TEST_DEVICE_TOKEN (from the environment)';
 
             // Put your private key's passphrase here:
-            $passphrase = '__REMOVED_APNS_PASSPHRASE__';
+            $passphrase = getenv('APNS_PASSPHRASE');
 
             // Put your alert message here:
             $message = $newmessage;//'My first push notification!';
@@ -81,7 +81,7 @@ function bagPushToMobile($user_id, $bag_id, $bag_name, $newmessage){
         else if($row_item['platform'] == 1)
         {
             $url = 'https://android.googleapis.com/gcm/send';
-            $serverApiKey = "__REMOVED_GCM_SERVER_KEY__";
+            $serverApiKey = getenv('GCM_SERVER_KEY');
 
             $reg = $row_item['tokenid'];
             $headers = array(
@@ -150,10 +150,10 @@ function iosPush($ssid, $newmessage)
 			$tokenid = $row_item['tokenid'];
 			
 			// Put your device token here (without spaces):
-			$deviceToken = $tokenid;//'__REMOVED_APNS_DEVICE_TOKEN__';
+			$deviceToken = $tokenid;//'APNS_TEST_DEVICE_TOKEN (from the environment)';
 			
 			// Put your private key's passphrase here:
-			$passphrase = '__REMOVED_APNS_PASSPHRASE__';
+			$passphrase = getenv('APNS_PASSPHRASE');
 			
 			// Put your alert message here:
 			$message = $newmessage;//'My first push notification!';
@@ -202,7 +202,7 @@ function iosPush($ssid, $newmessage)
 		else if($row_item['platform'] == 1)
 		{
 			 $url = 'https://android.googleapis.com/gcm/send';
-			 $serverApiKey = "__REMOVED_GCM_SERVER_KEY__";
+			 $serverApiKey = getenv('GCM_SERVER_KEY');
 			 
 			 $reg = $row_item['tokenid'];
 			$headers = array(

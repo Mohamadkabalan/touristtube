@@ -2,7 +2,7 @@
 ini_set("error_reporting", E_ALL);
 ini_set("display_errors", 1);
 //mysql_connect('localhost', 'root', '***REMOVED***') or die("Database error");
-mysql_connect('localhost', 'tourist', '***REMOVED***') or die("Database error");
+mysql_connect('localhost', 'tourist', getenv('DB_PASSWORD')) or die("Database error");
 mysql_select_db('touristtube');
 $query = "select * from webgeocities"; 
 $result = mysql_query($query);

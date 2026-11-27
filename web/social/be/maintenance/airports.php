@@ -2,7 +2,7 @@
 set_time_limit ( 0 );
 ini_set('display_errors',0);
 $database_name = "touristtube";
-mysql_connect('localhost','root','***REMOVED***');
+mysql_connect('localhost','root',getenv('DB_PASSWORD'));
 mysql_select_db($database_name);
 $notfound0 =0;
 $found0 =0;

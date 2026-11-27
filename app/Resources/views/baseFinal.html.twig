@@ -739,13 +739,13 @@
 		{% endjavascripts %}
 	    {% elseif datapagename=='media_page' %}
 		<script type="text/javascript" src="{{ asset('/assets/photos_videos/jwplayer/jwplayer.js?v=7.8.2')|raw }}"></script>
-		<script type="text/javascript">jwplayer.key ="__REMOVED_JWPLAYER_KEY__";</script>
+		<script type="text/javascript">jwplayer.key ="{{ jwplayer_key }}";</script>
 		{% javascripts 'assets/vendor/jquery/plugins/swiper/3.2.6/js/swiper.min.js' 'assets/photos_videos/js/video-page-behavior.js' 'assets/photos_videos/js/media.js' filter='uglifyjs2' output='generated/tt_new_media_page_min.js' %}
 		    <script type="text/javascript" src="{{ asset_url }}"></script>
 		{% endjavascripts %}
 	    {% elseif datapagename=='touristtube_video' %}
 		<script type="text/javascript" src="{{ asset('/assets/photos_videos/jwplayer/jwplayer.js?v=7.8.2')|raw }}"></script>
-		<script type="text/javascript">jwplayer.key ="__REMOVED_JWPLAYER_KEY__";</script>
+		<script type="text/javascript">jwplayer.key ="{{ jwplayer_key }}";</script>
 		{% javascripts 'assets/photos_videos/js/video-page-behavior.js' filter='uglifyjs2' output='generated/tt_new_touristtube_video_min.js' %}
 		    <script type="text/javascript" src="{{ asset_url }}"></script>
 		{% endjavascripts %}

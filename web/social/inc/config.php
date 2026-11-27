@@ -1,10 +1,20 @@
 <?php
+// Credentials come from the environment (.env in the project root, see .env.example).
+require_once dirname(dirname(dirname(__DIR__))) . '/app/load_env.php';
+// Exposed to the legacy Twig templates as {{ constant('JWPLAYER_KEY') }} etc.
+if (!defined('JWPLAYER_KEY')) {
+    define('JWPLAYER_KEY', (string) getenv('JWPLAYER_KEY'));
+}
+if (!defined('GOOGLE_API_KEY')) {
+    define('GOOGLE_API_KEY', (string) getenv('GOOGLE_API_KEY'));
+}
+
 define('RESPONSIVE', true);
 
 global $CONFIG;
 
 $CONFIG['debug_lvl'] = 15; // 15 all, 8 query, 4 error, 2 warn, 1 info
-$CONFIG['hash_salt'] = '__REMOVED_CONFIG_HASH_SALT__';
+$CONFIG['hash_salt'] = getenv('HASH_SALT');
 $CONFIG['limit']['videos'] = 8;
 $CONFIG['subdomain_suffix'] = '';
 ini_set('display_errors', 0);
@@ -25,11 +35,11 @@ if (!isset($CONFIG['server_name']))
 	$CONFIG['db']['host'] = "mdbdev01";
 	$CONFIG['db']['port'] = 3306;
 	$CONFIG['db']['name'] = "touristtube";
-	$CONFIG['db']['user'] = "***REMOVED***";
-	$CONFIG['db']['pwd'] = "***REMOVED***";
+	$CONFIG['db']['user'] = getenv('DB_USERNAME');
+	$CONFIG['db']['pwd'] = getenv('DB_PASSWORD');
 	
 	$CONFIG['db']['db_checker_user'] = 'db_checker';
-	$CONFIG['db']['***REMOVED***'] = '__REMOVED_CONFIG_DB_CHECKER_PASSWORD__';
+	$CONFIG['db']['db_checker_pwd'] = getenv('DB_CHECKER_PASSWORD');
 	
 	$CONFIG['server_name'] = "touristtube.com";
 	
@@ -51,7 +61,7 @@ if (!isset($CONFIG['server_name']))
 	
 	$CONFIG['chat_server'] = 'http://localhost:3000/';
 	$CONFIG['facebook_app_id'] = '1045138925510219';
-	$CONFIG['facebook_app_secret'] = '__REMOVED_FACEBOOK_APP_SECRET__';
+	$CONFIG['facebook_app_secret'] = getenv('FACEBOOK_APP_SECRET');
 	$CONFIG['facebook_default_graph_version'] = 'v2.4';
 	$CONFIG['subdomain_suffix'] = '';
 	
@@ -80,7 +90,7 @@ if (!isset($CONFIG['server_name']))
 				'host' => 'smtp.socketlabs.com',
 				'port' => '587',
 				'username' => 'server12090',
-				'password' => '***REMOVED***',
+				'password' => getenv('SMTP_PASSWORD'),
 				'is_smtp' => 'true',
 				'security_type' => ''
 			)

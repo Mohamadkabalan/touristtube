@@ -203,7 +203,7 @@
         <div class="section_group tthome290">
             <div class="heading-row"> <a href="{{ ttexplore_link|raw }}" class="heading">{{ 'explore'|lang }}</a> <span class="lgtxt">| California </span> <span class="smltxt"> -Port Harbor</span> </div>
             <script type="text/javascript" src="{{ 'jwplayer/jwplayer.js?v=7.8.2'|link }}"></script>
-            <script type="text/javascript">jwplayer.key="__REMOVED_JWPLAYER_KEY__";</script>
+            <script type="text/javascript">jwplayer.key="{{ constant('JWPLAYER_KEY') }}";</script>
             <script type="text/javascript" src="{{ ("js/video-page-behavior.js")|link }}"></script>
             <script type="text/javascript">
                 ThumbPath = '';                      

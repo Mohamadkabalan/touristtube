@@ -5398,7 +5398,7 @@ function userReactivateEntities($user_id) {
 
 }
 
-$secret_key = "__REMOVED_PHP_SECRETKEY__";
+$secret_key = getenv('SECURITY_SECRET_KEY');
 /**
  * gets a user login credentials
  * @param string $username

@@ -26,8 +26,8 @@ while($row = mysqli_fetch_array($result1))
 	 
 	  /*$d_lat	=	$row['latitude']; 
 	  $d_long	= 	$row['longitude'];*/
-	  //echo $url="https://maps.googleapis.com/maps/api/geocode/json?address=$d_poi_city,italy&key=__REMOVED_GOOGLE_API_KEY__";
-	  echo $url="https://maps.googleapis.com/maps/api/geocode/json?address=$d_poi_city,italy&key=__REMOVED_GOOGLE_API_KEY__";
+	  //echo $url="https://maps.googleapis.com/maps/api/geocode/json?address=$d_poi_city,italy&key=GOOGLE_API_KEY (from the environment)";
+	  echo $url="https://maps.googleapis.com/maps/api/geocode/json?address=$d_poi_city,italy&key=" . getenv('GOOGLE_API_KEY') . "";
 	  echo"</br>";
 	  $timeout = 3;
 				$ch = curl_init();

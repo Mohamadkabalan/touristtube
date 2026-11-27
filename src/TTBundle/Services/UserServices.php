@@ -1034,7 +1034,7 @@ class UserServices
     public function userLogin($params)
     {
 
-        $secret_key = "__REMOVED_PHP_SECRETKEY__";
+        $secret_key = getenv('SECURITY_SECRET_KEY');
         $userInfo = $this->getUserByLogin($params['username'], $params['password']);
 
         if ($userInfo) {

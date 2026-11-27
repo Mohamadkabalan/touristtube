@@ -8,7 +8,7 @@ ob_start();
 
 include_once($include_dir."/config.php");
 
-if (!isset($CONFIG['db']['db_checker_user']) || !isset($CONFIG['db']['***REMOVED***']))
+if (!isset($CONFIG['db']['db_checker_user']) || !isset($CONFIG['db']['db_checker_pwd']))
 	exit(-1);
 
 function dbConnect1($dbConfig, $options = array())
@@ -42,7 +42,7 @@ function dbConnect1($dbConfig, $options = array())
 	return array('status' => $success, 'db_handle' => $db_handle, 'message' => $message);
 }
 
-$attempt = dbConnect1($CONFIG['db'], array('tt_auth_source' => array('user' => 'db_checker_user', 'password' => '***REMOVED***')));
+$attempt = dbConnect1($CONFIG['db'], array('tt_auth_source' => array('user' => 'db_checker_user', 'password' => getenv('DB_PASSWORD'))));
 
 if ($attempt['message'] == 'success')
 {
