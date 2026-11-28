@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/../../../app/load_env.php';
 error_reporting(E_ALL);
-$conn = mysqli_connect("localhost","root","***REMOVED***","tt");
+$conn = mysqli_connect("localhost","root",getenv('DB_PASSWORD'),"tt");
 /*$st_code=$_GET['st_code'];
 $state= $_GET['state'];
 $status=$_GET['status'];

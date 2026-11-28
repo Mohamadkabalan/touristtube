@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../../../app/load_env.php'; ?>
 <pre><?php
 set_time_limit ( 0 );
 ini_set('display_errors',1);

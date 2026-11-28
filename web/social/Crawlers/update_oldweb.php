@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/../../../app/load_env.php';
 error_reporting(e_all);
-$conn = mysqli_connect("localhost","root","***REMOVED***","tt");
+$conn = mysqli_connect("localhost","root",getenv('DB_PASSWORD'),"tt");
 
 print "<form action='#' method='post'>";
 $sql="SELECT w1.id AS old_web_id, w2.id AS new_web_id, w1.name AS old_city, w2.name AS new_city, w1.country_code, w2.country_code

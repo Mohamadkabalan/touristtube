@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../../../app/load_env.php'; ?>
 <pre><?php
 set_time_limit ( 0 );
 ini_set('display_errors',0);
@@ -5,7 +6,7 @@ $database_name = "touristtube";
 
 
 mysql_connect( "192.168.2.5" , "root" , getenv('DB_PASSWORD') );
-//mysql_connect('localhost','root','***REMOVED***');
+//mysql_connect('localhost','root',getenv('DB_PASSWORD'));
 mysql_select_db($database_name);
 
 function fnumber_format($number, $decimals=2) {

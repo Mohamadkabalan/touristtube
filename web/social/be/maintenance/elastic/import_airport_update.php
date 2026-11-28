@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../../app/load_env.php';
 
 require '../../../web/vendor/autoload.php';
 $params = array();
@@ -13,9 +14,9 @@ $client = new Elasticsearch\Client($params1);
 $index = "tt10"; // index name
 $type= "airport"; // type name to be used for elastic
 
-//$conn = mysqli_connect('192.168.2.5','root','***REMOVED***','touristtube');
+//$conn = mysqli_connect('192.168.2.5','root',getenv('DB_PASSWORD'),'touristtube');
 $conn = mysqli_connect('localhost','root',getenv('DB_PASSWORD'),'touristtube');
-//$conn	= mysqli_connect('localhost','root','***REMOVED***','tt');
+//$conn	= mysqli_connect('localhost','root',getenv('DB_PASSWORD'),'tt');
 $conn->set_charset("utf8");
 
 $conditionalStatement = '';

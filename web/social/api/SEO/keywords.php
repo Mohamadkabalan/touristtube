@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../app/load_env.php';
 $sql_host = "localhost";
 $sql_user = "tourist";
 $sql_pass = getenv('DB_PASSWORD');

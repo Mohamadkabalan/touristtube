@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../app/load_env.php';
 
 $base_dir = __DIR__;
 

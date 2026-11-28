@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../../app/load_env.php';
 
 require '../vendor/autoload.php';
 
@@ -8,7 +9,7 @@ $params = array();
 $client = new Elasticsearch\Client();
 $index = "tt"; // index name
 $type= "media"; // type name to be used for elastic
-$conn	= mysqli_connect('localhost','root','***REMOVED***','tt');
+$conn	= mysqli_connect('localhost','root',getenv('DB_PASSWORD'),'tt');
 $conn->set_charset("utf8");
 
 

@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/../app/load_env.php';
 error_reporting(e_all);
-$conn = mysqli_connect("localhost","root","***REMOVED***","zomato");
+$conn = mysqli_connect("localhost","root",getenv('DB_PASSWORD'),"zomato");
 
 
 if(isset($_POST['submit']))

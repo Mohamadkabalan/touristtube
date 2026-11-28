@@ -3,7 +3,7 @@
  function getPackageProduct( ){
 //    $url = "http://api.amazingchina.com/api/PackageProduct";
 //    $username = "OTA000046";
-//    $password = "***REMOVED***";
+//    $password = getenv('DB_PASSWORD');
 //    
 //    $ch = curl_init($url);
 //    curl_setopt($ch, CURLOPT_HEADER, 0);

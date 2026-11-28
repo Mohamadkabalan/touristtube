@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../app/load_env.php';
 include_once ( '../vendor/autoload.php' );
 ini_set('display_errors', 1);
 //include("heart.php");

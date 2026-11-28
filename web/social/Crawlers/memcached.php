@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../app/load_env.php';
 /**
  * Created by PhpStorm.
  * User: rishav
@@ -7,7 +8,7 @@
  */
 
 $beforeTime =   microtime(true);
-$conn = mysqli_connect('localhost','root','***REMOVED***','tt');
+$conn = mysqli_connect('localhost','root',getenv('DB_PASSWORD'),'tt');
 
 
 error_reporting(E_ALL);

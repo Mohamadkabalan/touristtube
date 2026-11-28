@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../../app/load_env.php';
 require '../../../vendor/autoload.php';
 //require 'vendor/autoload.php';
 
@@ -12,9 +13,9 @@ $index = "tt"; // index name
 $type= "restaurant"; // type name to be used for elastic
 
 
-//$conn = mysqli_connect('localhost','root','***REMOVED***','touristtube');
+//$conn = mysqli_connect('localhost','root',getenv('DB_PASSWORD'),'touristtube');
 $conn = mysqli_connect('192.168.2.5','root',getenv('DB_PASSWORD'),'touristtube');
-//$conn = mysqli_connect('localhost','root','***REMOVED***','tt');
+//$conn = mysqli_connect('localhost','root',getenv('DB_PASSWORD'),'tt');
 $conn->set_charset("utf8");
 
 $conditionalStatement = '';

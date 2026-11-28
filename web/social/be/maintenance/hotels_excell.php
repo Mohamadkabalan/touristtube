@@ -1,4 +1,6 @@
-<?php //header('Content-Type: text/html; charset=utf-8');?>
+<?php 
+require_once __DIR__ . '/../../../../app/load_env.php';
+//header('Content-Type: text/html; charset=utf-8');?>
 <pre><?php 
 set_time_limit ( 0 );
 ini_set('display_errors',1);
@@ -6,7 +8,7 @@ $database_name = "touristtube";
 
 
 mysql_connect('172.16.124.204',getenv('DB_USERNAME'),getenv('DB_PASSWORD'));
-//mysql_connect('MYSQL','touristtube','***REMOVED***');
+//mysql_connect('MYSQL','touristtube',getenv('DB_PASSWORD'));
 mysql_select_db($database_name);
     
 $sql="SELECT * FROM cms_hotel WHERE published=1 ORDER BY id limit 20;";

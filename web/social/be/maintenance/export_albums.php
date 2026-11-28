@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../app/load_env.php';
 set_time_limit ( 0 );
 ini_set('display_errors',1);
 $database_name = "touristtube";
@@ -10,7 +11,7 @@ $main_path1 = '/uploads/classified/noalbum/';
 //$main_path1 = '/var/log/albums/tubers/';
 
 mysql_connect('localhost','tourist',getenv('DB_PASSWORD'));
-//mysql_connect('localhost','root','***REMOVED***');
+//mysql_connect('localhost','root',getenv('DB_PASSWORD'));
 mysql_select_db($database_name);
 
 //$sql_results = mysql_query("SELECT cms_users_catalogs.* FROM cms_users_catalogs,cms_users  "

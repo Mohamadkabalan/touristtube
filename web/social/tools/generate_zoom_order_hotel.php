@@ -1,7 +1,8 @@
 <?php
+require_once __DIR__ . '/../../../app/load_env.php';
 ini_set("error_reporting", E_ALL);
 ini_set("display_errors", 1);
-//mysql_connect('localhost', 'root', '***REMOVED***') or die("Database error");
+//mysql_connect('localhost', 'root', getenv('DB_PASSWORD')) or die("Database error");
 mysql_connect("192.168.2.5" , "root" , getenv('DB_PASSWORD')) or die("Database error");
 mysql_select_db('touristtube');
 $query = "select * from webgeocities"; 

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../../app/load_env.php';
 require '../../../vendor/autoload.php';
 $params  = array();
 $params1 = array();
@@ -8,7 +9,7 @@ echo date('l jS \of F Y h:i:s A').'|||';
 $params1 = array('hosts' => array('localehost:9200'));
 $client  = new Elasticsearch\Client($params1);
 $index   = "tt1"; // index name
-//$conn = mysqli_connect('192.168.2.110','root','***REMOVED***','touristtube');
+//$conn = mysqli_connect('192.168.2.110','root',getenv('DB_PASSWORD'),'touristtube');
 $conn    = mysqli_connect('172.16.124.204', getenv('DB_USERNAME'), getenv('DB_PASSWORD'), 'touristtube');
 $conn->set_charset("utf8");
 

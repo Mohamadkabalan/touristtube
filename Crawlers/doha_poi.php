@@ -1,9 +1,10 @@
 <?php
+require_once __DIR__ . '/../app/load_env.php';
 echo "hi";
 die();
 require_once 'simple_html_dom.php';
 //require_once 'conn.php';
-$conn = mysqli_connect("localhost","root","***REMOVED***","tt");
+$conn = mysqli_connect("localhost","root",getenv('DB_PASSWORD'),"tt");
 if (!mysqli_set_charset($conn , "utf8")) {
     printf("Error loading character set utf8: %s\n", mysqli_error($conn));
 } else {

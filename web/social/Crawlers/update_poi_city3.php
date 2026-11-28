@@ -1,9 +1,10 @@
+<?php require_once __DIR__ . '/../../../app/load_env.php'; ?>
 <meta http-equiv="Content-Type" content="text/html; 
 charset=UTF-8" />
 <?php
 error_reporting(e_all);
 
-$conn = mysqli_connect("localhost","root","***REMOVED***","tt");
+$conn = mysqli_connect("localhost","root",getenv('DB_PASSWORD'),"tt");
 if (!mysqli_set_charset($conn , "utf8")) {
     printf("Error loading character set utf8: %s\n", mysqli_error($link));
 } else {

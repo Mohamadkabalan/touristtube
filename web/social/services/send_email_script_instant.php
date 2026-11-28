@@ -33,7 +33,7 @@ $hosts = array(
         'host' => '5.196.116.89',
         'port' => '587',
         'username' => 'tt',
-        'password' => '***REMOVED***',
+        'password' => getenv('SMTP_PASSWORD'),
         'is_smtp' => 'true',
         'security_type' => 'tls'
     )
@@ -42,7 +42,7 @@ $hosts = array(
         'host' => 'smtp.gmail.com',
         'port' => '587',
         'username' => 'elie@paravision.org',
-        'password' => '***REMOVED***',
+        'password' => getenv('SMTP_PASSWORD'),
         'is_smtp' => 'true',
         'security_type' => 'tls'
     )

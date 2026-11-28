@@ -1,10 +1,11 @@
 <?php
+require_once __DIR__ . '/../../app/load_env.php';
 set_time_limit ( 0 );
 ini_set('display_errors',0);
 $database_name = "tt";
 
 
-mysql_connect('localhost','root','***REMOVED***');
+mysql_connect('localhost','root',getenv('DB_PASSWORD'));
 mysql_select_db($database_name);
 
 

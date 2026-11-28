@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/../../../app/load_env.php';
 require_once 'simple_html_dom.php';
-$conn = mysqli_connect("localhost","root","***REMOVED***","zomato");
+$conn = mysqli_connect("localhost","root",getenv('DB_PASSWORD'),"zomato");
 $city_url=$_GET['city_url'];
 $city_url2=$_GET['city_url2'];
 $start=$_GET['start'];

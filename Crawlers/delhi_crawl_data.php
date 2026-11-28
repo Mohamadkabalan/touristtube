@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../app/load_env.php'; ?>
 <!DOCTYPE html>
 <html>
     <head>
@@ -5,7 +6,7 @@
     </head>
     <body>
     <?php
-    $conn = mysqli_connect("localhost","root","***REMOVED***","zomato");
+    $conn = mysqli_connect("localhost","root",getenv('DB_PASSWORD'),"zomato");
 
     $sql= "select count(`status`) as count from zomato.zomato_in_restaurant where status=".$_GET['status']."";
 

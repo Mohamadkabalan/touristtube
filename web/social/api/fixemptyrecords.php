@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../app/load_env.php';
 	$CONFIG [ 'db' ] [ 'host' ] = "localhost";//"192.168.2.7";
 	$CONFIG [ 'db' ] [ 'name' ] = "touristtube";
 	$CONFIG [ 'db' ] [ 'user' ] = "tourist";
